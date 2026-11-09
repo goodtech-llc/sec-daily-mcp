@@ -8,9 +8,9 @@ The plugin adds five tools and a skill:
 
 - **Search filings** by company (ticker or CIK), form type and filing date.
 - **Get a filing**: the company, dates, 8-K items, its documents with SEC.gov
-  links, and an AI summary on Pro plans and above.
-- **Read a filing's text** a slice at a time, or one section such as a 10-K's
-  risk factors on the Ultra plan.
+  links, and an AI summary on larger plans.
+- **Read a filing's text** a slice at a time, or, on paid plans, one section
+  by item number, such as a 10-K's risk factors.
 - **Look up a company**: CIK, ticker, exchange, industry, fiscal year end and
   former names.
 - **SEC news**: press releases, litigation releases, administrative proceedings
@@ -54,7 +54,7 @@ toward your plan. Nothing runs locally.
 ## Notes
 
 This is filing data, not investment advice. The free plan reaches back one
-year; paid plans reach back further.
+year, Plus five years, and larger plans up to the full archive from 1993.
 
 Support: support@secdailyapi.com · [Documentation](https://www.secdailyapi.com/docs) ·
 License: Apache-2.0

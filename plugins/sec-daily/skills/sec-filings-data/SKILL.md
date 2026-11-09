@@ -9,7 +9,7 @@ Five tools:
 
 - `search_filings`: which filings exist. One row per filing, newest first.
 - `get_filing`: one filing's details, documents and links (and an AI summary on
-  Pro plans and above).
+  larger plans).
 - `read_filing`: a filing's text, a slice at a time.
 - `get_company`: a company's profile, and the way to turn a name into a ticker
   or CIK.
@@ -44,10 +44,11 @@ reports" or "the latest numbers", include the amendment form too
 (`formTypes: "10-K,10-K/A"`) and say which one you used.
 
 **4. Reading a plan limit as "no filings".** History depends on the plan: free
-keys reach back one year, Plus three years, Pro ten, Ultra to 2015. Ask for a
-range beyond that and the tool says so, naming the earliest date allowed. Relay
-that; do not report an empty result. Section reading needs Ultra, and AI
-summaries need Pro or above: their absence is the plan, not the filing.
+keys reach back one year, Plus five years, and larger plans up to the full
+archive from 1993. Ask for a range beyond that and the tool says so, naming the
+earliest date allowed. Relay that; do not report an empty result. Reading one
+section by item number needs a paid plan, and AI summaries are on larger plans:
+their absence is the plan, not the filing.
 
 **5. Mixing up the dates.** `filed` is when the filing reached EDGAR; `period`
 is the period it reports on (a fiscal quarter or year end, or the event date
@@ -61,7 +62,7 @@ answer is about. Dates are US Eastern time.
 - `read_filing` returns 20,000 characters at a time. When the result has
   `nextOffset`, call again with it to continue. Read only as far as the question
   needs, and say so if you stopped before the end.
-- On the Ultra plan, `section` returns one item directly: for a 10-K, `1`
+- On paid plans, `section` returns one item directly: for a 10-K, `1`
   (business), `1A` (risk factors), `7` (MD&A), `8` (financial statements); for a
   10-Q, `2` is MD&A and `1A` risk factors in Part II; for an 8-K, the item
   number such as `2.02` (results) or `5.02` (officer and director changes).

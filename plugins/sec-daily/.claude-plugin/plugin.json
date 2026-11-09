@@ -1,7 +1,7 @@
 {
   "name": "sec-daily",
   "displayName": "SEC Daily",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "SEC EDGAR filings for US public companies: search 10-K, 10-Q, 8-K and every other form, read a filing's text, look up companies, and follow SEC news.",
   "author": {
     "name": "GoodTech LLC",
