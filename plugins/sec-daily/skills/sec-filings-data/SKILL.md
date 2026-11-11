@@ -80,8 +80,8 @@ for a company or a short date range and read the `items` on each row.
 ## What this data is not
 
 - **Forms 3, 4 and 5 are insider-ownership filings.** Here they are listed as
-  filings, not parsed into who bought or sold how much. For that, use the
-  Insider Trades plugin or connector.
+  filings, not parsed into who bought or sold how much. Say so rather than
+  inferring trades from the list of filings.
 - **SEC news is the SEC's own announcements**, not market news about a company.
 
 ## Answering well
