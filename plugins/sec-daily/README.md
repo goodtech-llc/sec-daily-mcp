@@ -4,17 +4,26 @@ Ask Claude about SEC filings from US public companies — annual and quarterly
 reports, 8-K announcements, registration statements, proxy statements and every
 other form on EDGAR — via the [SEC Daily API](https://www.secdailyapi.com).
 
-The plugin adds five tools and a skill:
+The plugin adds seven tools and a skill:
 
-- **Search filings** by company (ticker or CIK), form type and filing date.
+- **What happened at companies**: executive and director changes, earnings,
+  material agreements, bankruptcies, annual reports, 5%+ stakes and more, as
+  events read from the filings, with who joined or left in which role. For up
+  to 10 companies (a watchlist digest) or across the market, plus each
+  company's next 10-K or 10-Q due date.
+- **Search filings** by company (ticker or CIK, up to 10 at once), industry,
+  form type, filing date, 8-K item and exhibit type.
+- **Count filings**: how many were filed, and which companies or form types
+  filed the most.
 - **Get a filing**: the company, dates, 8-K items, its documents with SEC.gov
   links, and an AI summary on larger plans.
-- **Read a filing's text** a slice at a time, or, on paid plans, one section
-  by item number, such as a 10-K's risk factors.
+- **Read a filing's text** a slice at a time, find the passages that mention
+  a few words, or, on paid plans, read one section by item number, such as a
+  10-K's risk factors.
 - **Look up a company**: CIK, ticker, exchange, industry, fiscal year end and
   former names.
 - **SEC news**: press releases, litigation releases, administrative proceedings
-  and trading suspensions.
+  and trading suspensions, with each release's full text.
 - **A skill** that teaches Claude how this data behaves: paging through results
   instead of reporting the first page as a total, filing date versus period of
   report, why an unfiltered search covers only a few days, and which limits come
