@@ -72,8 +72,9 @@ toward your plan. Nothing runs locally.
 
 ## Notes
 
-This is filing data, not investment advice. The free plan reaches back one
-year, Plus five years, and larger plans up to the full archive from 1993.
+This is filing data, not investment advice. The free plan reaches back two
+years, Plus five, Pro ten, and the largest plan the full archive from 1993.
+Insider trades start in 2025.
 
 Support: support@secdailyapi.com · [Documentation](https://www.secdailyapi.com/docs) ·
 License: Apache-2.0
