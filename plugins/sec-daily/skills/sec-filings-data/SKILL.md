@@ -1,16 +1,24 @@
 ---
 name: sec-filings-data
-description: "How to answer questions from SEC EDGAR filings correctly with the sec-daily tools: finding the right company and filing, what happened at a company or across the market, counting filings, paging, reading a long filing's text, and the ways a query returns a confident wrong answer. Use whenever answering questions about a company's 10-K, 10-Q, 8-K, S-1, proxy or other SEC filings, executive changes, earnings, deals or other corporate events, when a report is due, or SEC press and enforcement news."
+description: "How to answer questions from SEC EDGAR filings correctly with the sec-daily tools: finding the right company and filing, what happened at a company or across the market, IPOs, mergers and tender offers, insider buying and selling, counting filings, paging, reading a long filing's text, and the ways a query returns a confident wrong answer. Use whenever answering questions about a company's 10-K, 10-Q, 8-K, S-1, proxy or other SEC filings, executive changes, earnings, deals, IPOs, insider trades or other corporate events, when a report is due, or SEC press and enforcement news."
 ---
 
 # Working with SEC filings
 
-Seven tools:
+Eleven tools:
 
 - `company_events`: what happened, according to the filings. One row per event
   (an executive change, earnings, a material agreement, a bankruptcy, an annual
   report, a 5%+ stake ...), with a label, the date, the filing and, for 8-Ks, a
   one-line fact. For up to 10 companies, or for event types across the market.
+- `ipos`: the IPO pipeline by stage: filed (S-1, F-1), effective, priced
+  (424B4), withdrawn. Only companies going public, SPACs included.
+- `merger_deals`: mergers, acquisitions and tender offers by status: announced,
+  pending, completed.
+- `insider_trades`: insider buys and sells read from Forms 3, 4 and 5: who,
+  when, how many shares and for how much.
+- `insider_stats`: insider buying and selling added up: totals, a series, or
+  the companies or insiders that bought or sold the most.
 - `search_filings`: which filings exist. One row per filing, newest first.
 - `filing_stats`: how many filings, and which companies or form types filed the
   most.
@@ -26,6 +34,12 @@ Pick by the question:
 
 - "What's new with NVDA?", "what has happened at X since August?", a digest for
   a watchlist, "which companies changed their CFO this week?" -> `company_events`.
+- "Which IPOs priced this week?", "where is X in its IPO?" -> `ipos`.
+- "Which deals were announced this month?", "is the X merger still pending?" ->
+  `merger_deals`. Read the filing for price, terms or the vote date.
+- "Did the CEO buy shares?", "insider sales at TSLA this quarter" ->
+  `insider_trades`; "biggest insider buys this week", "top CEO buyers" ->
+  `insider_stats`.
 - "Show me Apple's 10-Ks", "8-Ks with a merger agreement this month" ->
   `search_filings`.
 - "How many 8-Ks were filed last month?", "who filed the most 13Ds?" ->
@@ -96,8 +110,8 @@ answer is about. Dates are US Eastern time.
   date (`upcoming`): say it is an estimate.
 - For executive and director changes, `role` (ceo, cfo, coo, president, chair,
   director, other_officer) and `change` (joined, left, role_changed) find the
-  people directly. A result with `withoutPeople` has events in the range not
-  read yet: role and change cannot match them, so list those without the
+  people directly. A result with `unread` has leadership events in the range
+  not read yet: role and change cannot match them, so list those without the
   filters, or read their filings, before calling the answer complete.
 - An 8-K's `items` say what it is about: `1.01` material agreement, `2.02`
   results, `5.02` officers or directors, `5.07` vote results, `7.01`
@@ -108,11 +122,27 @@ answer is about. Dates are US Eastern time.
 - Up to 10 tickers fit in one call, comma-separated, and `sic` (SEC's industry
   codes) narrows a search to an industry.
 
+## IPOs, deals and insider trades
+
+- `ipos` and `merger_deals` list filings by stage or status, one row each, with
+  the same counts and paging as `company_events`. They do not hold price ranges,
+  deal prices, termination fees or vote dates: read the filing (a 424B4 for the
+  IPO price, a merger proxy for the terms and the meeting date).
+- A deal shows under whoever filed each filing (a tender offer under its
+  target). Buyer and target filings are not linked into one deal yet.
+- Merger agreement exhibits are known for filings from 2025 on, so "announced"
+  before 2025 rests on 425s, tender offers and going-private filings.
+- Insider trades start in 2025: none before then means the data does not reach
+  back, not that there were none. A row flagged `amountSuspect` has a price
+  that is not a real price: quote its share count, not its dollars. `daysLate`
+  is the days from trade to filing: a trade filed 30 or more days later is a
+  late filing of an old trade, not a new one. A buy (code P) can be private or
+  in an IPO: say "bought" unless the filing says "open market".
+- For "how much" or "who bought the most", use `insider_stats` rather than
+  adding up pages of `insider_trades`.
+
 ## What this data is not
 
-- **Forms 3, 4 and 5 are insider-ownership filings.** Here they are listed as
-  filings, not parsed into who bought or sold how much. Say so rather than
-  inferring trades from the list of filings.
 - **SEC news is the SEC's own announcements**, not market news about a company.
   To say what an enforcement action charged or what a rule changes, pass the
   release's `id` to `get_sec_news` and read its text.

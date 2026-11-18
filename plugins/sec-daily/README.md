@@ -4,13 +4,21 @@ Ask Claude about SEC filings from US public companies — annual and quarterly
 reports, 8-K announcements, registration statements, proxy statements and every
 other form on EDGAR — via the [SEC Daily API](https://www.secdailyapi.com).
 
-The plugin adds seven tools and a skill:
+The plugin adds eleven tools and a skill:
 
 - **What happened at companies**: executive and director changes, earnings,
   material agreements, bankruptcies, annual reports, 5%+ stakes and more, as
   events read from the filings, with who joined or left in which role. For up
   to 10 companies (a watchlist digest) or across the market, plus each
   company's next 10-K or 10-Q due date.
+- **IPOs**: companies that filed to go public, were declared effective, priced
+  or withdrew, from the market or for one company's IPO timeline.
+- **Mergers and acquisitions**: deals announced (merger agreements, deal
+  communications, tender offers, going private), pending (merger registrations
+  and proxies) and completed.
+- **Insider trades**: who bought or sold shares, when, how many and for how
+  much, from Forms 3, 4 and 5; and **insider totals and rankings**, such as the
+  biggest insider buys this week or the top CEO buyers.
 - **Search filings** by company (ticker or CIK, up to 10 at once), industry,
   form type, filing date, 8-K item and exhibit type.
 - **Count filings**: how many were filed, and which companies or form types
@@ -59,6 +67,8 @@ toward your plan. Nothing runs locally.
 - "List Tesla's 8-K filings from the last three months and what each was about."
 - "Summarize Apple's most recent 10-Q."
 - "What enforcement actions did the SEC announce this month?"
+- "Which IPOs priced this week, and at what price?"
+- "Which companies had the biggest insider buys this month?"
 
 ## Notes
 
