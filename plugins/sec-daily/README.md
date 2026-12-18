@@ -75,11 +75,8 @@ choose the SEC Daily server and pick **Authenticate**. In Cowork and the Claude
 apps, connect it from the plugin's **Connectors** tab.
 
 Requests go to the hosted server at `https://api.secdailyapi.com/mcp` and count
-toward your plan. Nothing runs locally.
-
-**Prefer an API key?** Add the server yourself instead of using the plugin:
-`claude mcp add --transport http sec-daily https://api.secdailyapi.com/mcp --header "x-api-key: YOUR_KEY"`
-(keys at your [dashboard](https://www.secdailyapi.com/dashboard)).
+toward your plan. Nothing runs locally. To use an API key instead of signing
+in, see the setup guide in the [documentation](https://www.secdailyapi.com/docs/examples/mcp).
 
 ## Things to ask
 
@@ -97,7 +94,6 @@ toward your plan. Nothing runs locally.
 
 This is filing data, not investment advice. The free plan reaches back two
 years, Plus five, Pro ten, and the largest plan the full archive from 1993.
-Insider trades start in 2025.
 
 Support: support@secdailyapi.com · [Documentation](https://www.secdailyapi.com/docs) ·
 License: Apache-2.0

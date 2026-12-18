@@ -4,32 +4,7 @@ Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server 
 
 Works with any MCP-compatible AI tool: **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code Copilot**, **ChatGPT Desktop**, **Cline**, **Continue**, and more.
 
-## Prerequisites
-
-- Node.js 20 or later
-- A SEC Daily API key — get one free at [secdailyapi.com](https://www.secdailyapi.com)
-
 ## Setup
-
-### Claude Desktop
-
-Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
-
-```json
-{
-  "mcpServers": {
-    "sec-daily": {
-      "command": "npx",
-      "args": ["-y", "sec-daily-mcp"],
-      "env": {
-        "SEC_DAILY_API_KEY": "your-api-key-here"
-      }
-    }
-  }
-}
-```
-
-Restart Claude Desktop. The SEC Daily tools will be available automatically.
 
 ### Claude Code — one command
 
@@ -62,20 +37,11 @@ apps, where you connect it from the plugin's Connectors tab.
 The plugin points at the hosted server at `https://api.secdailyapi.com/mcp`, so
 there is nothing to install locally.
 
-To use an API key instead of signing in, add the hosted server directly, without
-the plugin or its skill:
+### Claude Desktop, Cursor, Windsurf and other MCP clients
 
-```shell
-claude mcp add --transport http sec-daily https://api.secdailyapi.com/mcp \
-  --header "x-api-key: $SEC_DAILY_API_KEY"
-```
-
-### Cursor / Windsurf / Other MCP Clients
-
-Clients that connect to remote MCP servers can use the hosted URL
-`https://api.secdailyapi.com/mcp` with your key in an `x-api-key` header.
-Clients that run servers as a local command take the same block as Claude
-Desktop above.
+The [setup guide](https://www.secdailyapi.com/docs/examples/mcp) covers every
+other app, using an API key instead of signing in, and running this package as
+a local server (Node.js 20 or later).
 
 ---
 

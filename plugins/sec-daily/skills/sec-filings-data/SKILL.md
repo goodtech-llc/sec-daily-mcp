@@ -188,8 +188,8 @@ Dates are US Eastern time.
   its target). Merger agreement exhibits are known for filings from 2025 on, so
   "announced" before 2025 rests on 425s, tender offers and going-private
   filings.
-- Insider trades start in 2025: none before then means the data does not reach
-  back, not that there were none. A row flagged `amountSuspect` has a price
+- Insider trades start at the date the insider tools' descriptions give: none
+  before then means the data does not reach back, not that there were none. A row flagged `amountSuspect` has a price
   that is not a real price: quote its share count, not its dollars. `daysLate`
   is the days from trade to filing: a trade filed 30 or more days later is a
   late filing of an old trade, not a new one. A buy (code P) can be open-market

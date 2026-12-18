@@ -10,7 +10,7 @@
       "name": "sec-daily",
       "source": "./plugins/sec-daily",
       "description": "SEC EDGAR filings for US public companies: what happened at a company, reported financials, IPOs and deals, who owns a stock, what funds hold, executive pay, insider trades, full-text search, reading a filing's text, and SEC news.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": { "name": "GoodTech LLC", "url": "https://www.secdailyapi.com" },
       "homepage": "https://www.secdailyapi.com/docs/examples/mcp",
       "repository": "https://github.com/goodtech-llc/sec-daily-mcp",
